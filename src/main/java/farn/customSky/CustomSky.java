@@ -40,7 +40,7 @@ public class CustomSky {
 
 	private static CustomSkyLayer[][] readCustomSkies(TextureManager var0) {
 		CustomSkyLayer[][] var1 = new CustomSkyLayer[10][0];
-		String var2 = "/environment/sky";
+		String var2 = "/terrain/sky";
 		int var3 = -1;
 
 		int var4;
