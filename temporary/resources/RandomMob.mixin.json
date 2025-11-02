@@ -6,10 +6,10 @@
   "client": [
     "WorldMixin",
     "LivingEntityMixin",
-    "HttpTextureThreadMixin",
+    "fix.HttpTextureThreadMixin",
     "EntityRendererMixin",
-    "MixinScreenBase",
-    "MixinPackScreen",
+    "fix.MixinScreenBase",
+    "fix.MixinPackScreen",
     "accessor.EntityRendererAccessor",
     "SheepRendererMixin",
     "SpiderRendererMixin",

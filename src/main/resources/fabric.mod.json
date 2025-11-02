@@ -1,32 +1,25 @@
 {
   "schemaVersion": 1,
-  "id": "template",
+  "id": "custom_sky",
   "version": "${version}",
-
-  "name": "Template",
-  "description": "",
+  "name": "Farn's CustomSky",
+  "description": "Allowed for Custom Sky Render. Based on MCPatcher's CustomSky",
   "authors": [
-    "DanyGames2014"
+    "farnfarn02"
   ],
-
   "license": "MIT",
-  "icon": "assets/template/icon.png",
-
+  "icon": "farn/custom_sky/icon.png",
   "environment": "client",
   "entrypoints": {
-    "stationapi:event_bus": [
-    ],
     "stationapi:event_bus_client": [
-      "farn.randomMob.RandomMob"
-    ],
-    "stationapi:event_bus_server": [
+      "farn.customSky.CustomSky"
     ]
   },
   "mixins": [
-    "template.mixins.json"
+    "CustomSky.mixin.json"
   ],
-
   "depends": {
-    "minecraft": "1.0.0-beta.7.3"
+    "minecraft": "1.0.0-beta.7.3",
+    "stationapi": "*"
   }
 }

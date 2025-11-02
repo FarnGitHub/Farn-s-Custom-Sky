@@ -1,5 +1,6 @@
 package farn.randomMob;
 
+import farn.customSky.CustomSky;
 import farn.randomMob.mixin.accessor.MinecraftAccessor;
 import net.mine_diver.unsafeevents.listener.EventListener;
 import net.minecraft.client.Minecraft;
@@ -15,6 +16,7 @@ import java.io.InputStream;
 import java.util.*;
 
 import net.modificationstation.stationapi.api.client.event.resource.TexturePackLoadedEvent;
+import net.modificationstation.stationapi.api.event.init.InitFinishedEvent;
 import net.modificationstation.stationapi.api.util.Namespace;
 import net.modificationstation.stationapi.api.util.Null;
 import net.modificationstation.stationapi.api.mod.entrypoint.Entrypoint;
@@ -177,6 +179,17 @@ public class RandomMob {
     @EventListener
     public void clearCache(TexturePackLoadedEvent.Before before) {
         RandomMob.clearRandomMobTextureCache();
+        CustomSky.reset();
+    }
+
+    @EventListener
+    public void updateSky(TexturePackLoadedEvent.After after) {
+        CustomSky.update(after.textureManager);
+    }
+
+    @EventListener
+    public void initSky(InitFinishedEvent init) {
+        CustomSky.update(MinecraftAccessor.randommob_getMinecraft().textureManager);
     }
 
 }
