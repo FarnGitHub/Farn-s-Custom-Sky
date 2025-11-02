@@ -175,7 +175,7 @@ public class RandomMob {
     }
 
     @EventListener
-    public void doDoubleReload(TexturePackLoadedEvent.After after) {
+    public void clearCache(TexturePackLoadedEvent.Before before) {
         RandomMob.clearRandomMobTextureCache();
     }
 

@@ -8,6 +8,8 @@
     "LivingEntityMixin",
     "HttpTextureThreadMixin",
     "EntityRendererMixin",
+    "MixinScreenBase",
+    "MixinPackScreen",
     "accessor.EntityRendererAccessor",
     "SheepRendererMixin",
     "SpiderRendererMixin",
