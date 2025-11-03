@@ -1,6 +1,5 @@
 package farn.customSky.mixin;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import farn.customSky.CustomSky;
 import net.minecraft.client.render.WorldRenderer;
@@ -27,11 +26,21 @@ public class WorldRendererMixin {
         CustomSky.renderSky(this.world, this.textureManager, this.world.getTime(par1), var6);
     }
 
-    @ModifyExpressionValue(method = "renderSky", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;calculateSkyLightIntensity(F)F"))
-    public float returnNegativeWhenHasCustomSky(float original) {
-        return CustomSky.hasSkyLayers(this.world) ? -1.0F : original;
+    @WrapWithCondition(
+            method = "renderSky(F)V",
+            at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glColor4f(FFFF)V", ordinal = 1)
+    )
+    public boolean stopStarWhenCustomSkyUnAllowed(float red, float green, float blue, float alpha) {
+        return CustomSky.isCanHaveStars();
     }
 
+    @WrapWithCondition(
+            method = "renderSky(F)V",
+            at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glCallList(I)V", ordinal = 1)
+    )
+    public boolean stopStarWhenCustomSkyUnAllowed(int list) {
+        return CustomSky.isCanHaveStars();
+    }
 
     @WrapWithCondition(
             method = "renderSky(F)V",

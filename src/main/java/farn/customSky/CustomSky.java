@@ -27,6 +27,8 @@ public class CustomSky {
 
 	private static CustomSkyLayer[][] worldSkyLayers = null;
 
+	private static boolean canHaveStars = true;
+
 	public static void reset() {
 		worldSkyLayers = null;
 	}
@@ -108,6 +110,7 @@ public class CustomSky {
 						CustomSkyLayer var10 = var5[var9];
 						if(var10.isActive(var8)) {
 							var10.render(var8, var1, var2, var3);
+							canHaveStars = var10.star;
 						}
 					}
 
@@ -129,6 +132,10 @@ public class CustomSky {
 				return false;
 			}
 		}
+	}
+
+	public static boolean isCanHaveStars() {
+		return worldSkyLayers == null || canHaveStars;
 	}
 
 	private static void clearBlend(float var0) {

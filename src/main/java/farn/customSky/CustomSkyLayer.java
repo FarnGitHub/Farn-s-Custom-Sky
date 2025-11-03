@@ -1,8 +1,6 @@
 package farn.customSky;
 
-import java.util.ArrayList;
-import java.util.Properties;
-import java.util.StringTokenizer;
+import java.util.*;
 
 import net.minecraft.client.render.Tessellator;
 import net.minecraft.client.texture.TextureManager;
@@ -19,14 +17,9 @@ public class CustomSkyLayer {
 	private float speed = 1.0F;
 	private float[] axis = DEFAULT_AXIS;
 	public int textureId = -1;
-	public static final int BLEND_ADD = 0;
-	public static final int BLEND_SUBSTRACT = 1;
-	public static final int BLEND_MULTIPLY = 2;
-	public static final int BLEND_DODGE = 3;
-	public static final int BLEND_BURN = 4;
-	public static final int BLEND_SCREEN = 5;
-	public static final int BLEND_REPLACE = 6;
+	public boolean star = true;
 	public static final float[] DEFAULT_AXIS = new float[]{1.0F, 0.0F, 0.0F};
+	private static final Map<String, Integer> BLEND_MAP = new HashMap<>();
 
 	public CustomSkyLayer(Properties var1, String var2) {
 		this.source = var1.getProperty("source", var2);
@@ -34,7 +27,7 @@ public class CustomSkyLayer {
 		this.endFadeIn = this.parseTime(var1.getProperty("endFadeIn"));
 		this.startFadeOut = this.parseTime(var1.getProperty("startFadeOut"));
 		this.endFadeOut = this.parseTime(var1.getProperty("endFadeOut"));
-		this.blend = this.parseBlend(var1.getProperty("blend"));
+		this.blend = this.parseBlend(var1.getProperty("blend", "add"));
 		this.rotate = this.parseBoolean(var1.getProperty("rotate"), true);
 		this.speed = this.parseFloat(var1.getProperty("speed"), 1.0F);
 		this.axis = this.parseAxis(var1.getProperty("axis"), DEFAULT_AXIS);
@@ -51,8 +44,8 @@ public class CustomSkyLayer {
 			} else {
 				String var3 = var2[0];
 				String var4 = var2[1];
-				int var5 = parseIntNormal(var3, -1);
-				int var6 = parseIntNormal(var4, -1);
+				int var5 = parseInt(var3, -1);
+				int var6 = parseInt(var4, -1);
 				if(var5 >= 0 && var5 <= 23 && var6 >= 0 && var6 <= 59) {
 					var5 -= 6;
 					if(var5 < 0) {
@@ -70,52 +63,21 @@ public class CustomSkyLayer {
 	}
 
 	private int parseBlend(String var1) {
-		if(var1 == null) {
-			return 0;
-		} else if(var1.equals("add")) {
-			return 0;
-		} else if(var1.equals("subtract")) {
-			return 1;
-		} else if(var1.equals("multiply")) {
-			return 2;
-		} else if(var1.equals("dodge")) {
-			return 3;
-		} else if(var1.equals("burn")) {
-			return 4;
-		} else if(var1.equals("screen")) {
-			return 5;
-		} else if(var1.equals("replace")) {
-			return 6;
-		} else {
-			CustomSky.LOGGER.info("Unknown blend: " + var1);
-			return 0;
-		}
+		if (var1 == null) return 0;
+
+		return BLEND_MAP.getOrDefault(var1, 0);
 	}
 
 	private boolean parseBoolean(String var1, boolean var2) {
-		if(var1 == null) {
-			return var2;
-		} else if(var1.toLowerCase().equals("true")) {
-			return true;
-		} else if(var1.toLowerCase().equals("false")) {
-			return false;
-		} else {
-			CustomSky.LOGGER.info("Unknown boolean: " + var1);
-			return var2;
-		}
+		return var1 != null ? var1.equalsIgnoreCase("true") : var2;
 	}
 
 	private float parseFloat(String var1, float var2) {
-		if(var1 == null) {
+		try {
+			return var1 != null ? Float.parseFloat(var1) : var2;
+		} catch (NumberFormatException var3) {
+			CustomSky.LOGGER.info("Invalid value: " + var1);
 			return var2;
-		} else {
-			float var3 = parseFloatNormal(var1, Float.MIN_VALUE);
-			if(var3 == Float.MIN_VALUE) {
-				CustomSky.LOGGER.info("Invalid value: " + var1);
-				return var2;
-			} else {
-				return var3;
-			}
 		}
 	}
 
@@ -131,7 +93,7 @@ public class CustomSkyLayer {
 				float[] var4 = new float[3];
 
 				for(int var5 = 0; var5 < var3.length; ++var5) {
-					var4[var5] = parseFloatNormal(var3[var5], Float.MIN_VALUE);
+					var4[var5] = parseFloat(var3[var5], Float.MIN_VALUE);
 					if(var4[var5] == Float.MIN_VALUE) {
 						CustomSky.LOGGER.info("Invalid axis: " + var1);
 						return var2;
@@ -328,7 +290,7 @@ public class CustomSkyLayer {
 		return var5;
 	}
 
-	public static int parseIntNormal(String var0, int var1) {
+	public static int parseInt(String var0, int var1) {
 		try {
 			return var0 == null ? var1 : Integer.parseInt(var0);
 		} catch (NumberFormatException var3) {
@@ -340,12 +302,14 @@ public class CustomSkyLayer {
 		return var0 < var1 ? var1 : (var0 > var2 ? var2 : var0);
 	}
 
-	public static float parseFloatNormal(String var0, float var1) {
-		try {
-			return var0 == null ? var1 : Float.parseFloat(var0);
-		} catch (NumberFormatException var3) {
-			return var1;
-		}
+	static {
+		BLEND_MAP.put("add", 0);
+		BLEND_MAP.put("subtract", 1);
+		BLEND_MAP.put("multiply", 2);
+		BLEND_MAP.put("dodge", 3);
+		BLEND_MAP.put("burn", 4);
+		BLEND_MAP.put("screen", 5);
+		BLEND_MAP.put("replace", 6);
 	}
 
 
