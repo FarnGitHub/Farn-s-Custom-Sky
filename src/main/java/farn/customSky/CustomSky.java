@@ -4,6 +4,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Properties;
 
 import farn.customSky.mixin.MinecraftAccessor;
@@ -48,7 +49,7 @@ public class CustomSky {
 		int var4;
 		for(var4 = 0; var4 < var1.length; ++var4) {
 			String var5 = var2 + var4 + "/sky";
-			ArrayList var6 = new ArrayList();
+			List<CustomSkyLayer> var6 = new ArrayList<>();
 
 			for(int var7 = 1; var7 < 1000; ++var7) {
 				String var8 = var5 + var7 + ".properties";
@@ -72,12 +73,12 @@ public class CustomSky {
 				} catch (FileNotFoundException var13) {
 					break;
 				} catch (IOException var14) {
-					var14.printStackTrace();
+					LOGGER.error(var14);
 				}
 			}
 
-			if(var6.size() > 0) {
-				CustomSkyLayer[] var17 = (CustomSkyLayer[])((CustomSkyLayer[])var6.toArray(new CustomSkyLayer[var6.size()]));
+			if(!var6.isEmpty()) {
+				CustomSkyLayer[] var17 = new CustomSkyLayer[var6.size()];
 				var1[var4] = var17;
 				var3 = var4;
 			}
@@ -127,7 +128,7 @@ public class CustomSky {
 			int var1 = var0.dimension.id;
 			if(var1 >= 0 && var1 < worldSkyLayers.length) {
 				CustomSkyLayer[] var2 = worldSkyLayers[var1];
-				return var2 == null ? false : var2.length > 0;
+				return var2 == null || var2 != null && var2.length > 0;
 			} else {
 				return false;
 			}
