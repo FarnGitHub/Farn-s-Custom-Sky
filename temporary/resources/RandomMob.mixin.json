@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "farn.randomMob.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "WorldMixin",
+    "LivingEntityMixin",
+    "fix.HttpTextureThreadMixin",
+    "EntityRendererMixin",
+    "fix.MixinScreenBase",
+    "fix.MixinPackScreen",
+    "accessor.EntityRendererAccessor",
+    "SheepRendererMixin",
+    "SpiderRendererMixin",
+    "accessor.MinecraftAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

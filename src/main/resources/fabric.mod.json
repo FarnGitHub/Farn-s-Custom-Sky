@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "custom_sky",
+  "version": "${version}",
+  "name": "Farn's CustomSky",
+  "description": "Allowed for Custom Sky Render. Based on MCPatcher's CustomSky",
+  "authors": [
+    "farnfarn02"
+  ],
+  "license": "MIT",
+  "icon": "farn/custom_sky/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "stationapi:event_bus_client": [
+      "farn.customSky.CustomSky"
+    ]
+  },
+  "mixins": [
+    "CustomSky.mixin.json"
+  ],
+  "depends": {
+    "minecraft": "1.0.0-beta.7.3",
+    "stationapi": "*"
+  }
+}
